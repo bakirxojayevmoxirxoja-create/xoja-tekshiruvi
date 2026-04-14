@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XO'JA TEKSHIRUVI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="analyzer-card">
+        <h1>XO'JA TEKSHIRUVI</h1>
+        <img src="brend.png" alt="Xo'ja Brend" class="brend-img">
+        <div class="ai-status">NEYRON TARMOQ: <span id="statusText">ONLAYN</span></div>
+        <input type="text" id="passwordInput" placeholder="Parolni kiriting..." oninput="analyze()">
+        <div class="metrics">
+            <div>Mustahkamlik: <span id="strength">0%</span></div>
+            <div id="progress-bar"><div id="progress"></div></div>
+        </div>
+        <div id="feedback" class="feedback-area">Tizim tayyor...</div>
+    </div>
+    <script>
+        function analyze() {
+            const pass = document.getElementById('passwordInput').value;
+            const strengthText = document.getElementById('strength');
+            const progress = document.getElementById('progress');
+            const feedback = document.getElementById('feedback');
+            let score = 0;
+            if (pass.length >= 8) score += 25;
+            if (/[a-z]/.test(pass) && /[A-Z]/.test(pass)) score += 25;
+            if (/\d/.test(pass)) score += 25;
+            if (/[^A-Za-z0-9]/.test(pass)) score += 25;
+            strengthText.innerText = score + "%";
+            progress.style.width = score + "%";
+            if (score < 50) feedback.innerHTML = "⚠️ Juda zaif parol!";
+            else if (score < 100) feedback.innerHTML = "💡 Yaxshi, davom eting...";
+            else feedback.innerHTML = "✅ Mukammal parol!";
+        }
+    </script>
+</body>
+</html>
